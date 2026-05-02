@@ -1,0 +1,30 @@
+{
+  "rule_id": "low_sales",
+  "version": "v1",
+  "status": "active",
+  "created_by": "system",
+  "schedule": "0 * * * *",
+  "description": "Alert when brand sales drop below the expected range.",
+  "tags": ["sales", "brand"],
+  "trigger_conditions": {
+    "intent": "low_sales_alert",
+    "comparison_type": "percentage_drop",
+    "parameters": {
+      "drop_threshold_pct": 20,
+      "window_days": 7,
+      "baseline_days": 30
+    }
+  },
+  "sql_template_id": "sales_drop_compare",
+  "alert_config": {
+    "severity": "high",
+    "channels": ["slack", "email"],
+    "message_template": "Sales for {{brand}} dropped by {{deviation_pct}}% over {{window_days}} days."
+  },
+  "safety_checks": {
+    "max_alerts_per_day": 3,
+    "data_freshness_hours": 6,
+    "cooldown_hours": 4,
+    "exclude_known_events": true
+  }
+}

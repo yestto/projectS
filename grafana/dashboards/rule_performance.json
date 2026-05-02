@@ -1,0 +1,17 @@
+{
+  "title": "Rule Performance",
+  "panels": [
+    {
+      "type": "graph",
+      "title": "Rules Evaluated",
+      "targets": [
+        {
+          "expr": "rules_evaluated_total",
+          "legendFormat": "{{rule_id}} {{outcome}}"
+        }
+      ]
+    }
+  ],
+  "schemaVersion": 36,
+  "version": 1
+}

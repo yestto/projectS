@@ -1,0 +1,84 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Alert Rule",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "rule_id",
+    "version",
+    "status",
+    "created_by",
+    "trigger_conditions",
+    "sql_template_id",
+    "alert_config",
+    "safety_checks"
+  ],
+  "properties": {
+    "rule_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active", "draft", "deprecated"]
+    },
+    "created_by": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "description": {
+      "type": "string"
+    },
+    "schedule": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "trigger_conditions": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["intent"],
+      "properties": {
+        "intent": {"type": "string"},
+        "comparison_type": {"type": "string"},
+        "parameters": {"type": "object", "additionalProperties": true}
+      }
+    },
+    "sql_template_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "alert_config": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["severity", "channels"],
+      "properties": {
+        "severity": {"type": "string"},
+        "channels": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "message_template": {"type": "string"}
+      }
+    },
+    "safety_checks": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "max_alerts_per_day": {"type": "integer", "minimum": 0},
+        "data_freshness_hours": {"type": "integer", "minimum": 0},
+        "cooldown_hours": {"type": "integer", "minimum": 0},
+        "exclude_known_events": {"type": "boolean"}
+      }
+    }
+  }
+}

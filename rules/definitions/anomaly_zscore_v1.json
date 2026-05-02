@@ -1,0 +1,29 @@
+{
+  "rule_id": "anomaly_zscore",
+  "version": "v1",
+  "status": "active",
+  "created_by": "system",
+  "schedule": "30 * * * *",
+  "description": "Alert when a metric deviates from its rolling baseline.",
+  "tags": ["anomaly", "metric"],
+  "trigger_conditions": {
+    "intent": "anomaly_alert",
+    "comparison_type": "zscore_outlier",
+    "parameters": {
+      "zscore_threshold": 3.0,
+      "window_days": 14
+    }
+  },
+  "sql_template_id": "anomaly_zscore",
+  "alert_config": {
+    "severity": "medium",
+    "channels": ["slack"],
+    "message_template": "{{metric}} deviated by {{deviation}} (z-score {{actual_value}})."
+  },
+  "safety_checks": {
+    "max_alerts_per_day": 10,
+    "data_freshness_hours": 12,
+    "cooldown_hours": 6,
+    "exclude_known_events": true
+  }
+}

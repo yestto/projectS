@@ -1,0 +1,17 @@
+{
+  "title": "Alerts Overview",
+  "panels": [
+    {
+      "type": "graph",
+      "title": "Alerts Fired",
+      "targets": [
+        {
+          "expr": "alerts_fired_total",
+          "legendFormat": "{{rule_id}} {{severity}}"
+        }
+      ]
+    }
+  ],
+  "schemaVersion": 36,
+  "version": 1
+}

@@ -1,0 +1,29 @@
+{
+  "rule_id": "stockout",
+  "version": "v2",
+  "status": "active",
+  "created_by": "system",
+  "schedule": "*/15 * * * *",
+  "description": "Alert when inventory hits zero for a product.",
+  "tags": ["inventory", "product"],
+  "trigger_conditions": {
+    "intent": "stockout_alert",
+    "comparison_type": "absolute_threshold",
+    "parameters": {
+      "threshold": 0,
+      "window_hours": 6
+    }
+  },
+  "sql_template_id": "inventory_check",
+  "alert_config": {
+    "severity": "critical",
+    "channels": ["slack", "pagerduty"],
+    "message_template": "Inventory for {{product}} is at {{actual_value}} units."
+  },
+  "safety_checks": {
+    "max_alerts_per_day": 5,
+    "data_freshness_hours": 2,
+    "cooldown_hours": 1,
+    "exclude_known_events": false
+  }
+}
